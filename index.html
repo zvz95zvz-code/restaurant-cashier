@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاشير المطعم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- رأس التطبيق -->
+        <header class="header">
+            <h1>🍽️ كاشير المطعم</h1>
+            <p>نظام إدارة الطلبات</p>
+        </header>
+
+        <div class="main-content">
+            <!-- قسم قائمة الوجبات -->
+            <div class="left-section">
+                <h2>قائمة الوجبات</h2>
+                
+                <!-- زر إضافة وجبة جديدة -->
+                <button class="btn btn-add" onclick="openAddModal()">
+                    ➕ إضافة وجبة جديدة
+                </button>
+
+                <!-- قائمة الوجبات -->
+                <div id="menuList" class="menu-list">
+                    <!-- سيتم ملأها ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- قسم الطلب الحالي -->
+            <div class="right-section">
+                <h2>🛒 الطلب الحالي</h2>
+                
+                <div id="orderItems" class="order-items">
+                    <p class="empty-message">لا توجد طلبات حالياً</p>
+                </div>
+
+                <!-- ملخص الطلب -->
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>المجموع:</span>
+                        <span id="totalAmount" class="total">0 ريال</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الضريبة (15%):</span>
+                        <span id="taxAmount" class="tax">0 ريال</span>
+                    </div>
+                    <div class="summary-row total-final">
+                        <span>الإجمالي النهائي:</span>
+                        <span id="finalTotal" class="final">0 ريال</span>
+                    </div>
+                </div>
+
+                <!-- الأزرار -->
+                <div class="action-buttons">
+                    <button class="btn btn-print" onclick="printOrder()">🖨️ طباعة الطلب</button>
+                    <button class="btn btn-clear" onclick="clearOrder()">🗑️ مسح الطلب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة وج��ة جديدة -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddModal()">&times;</span>
+            <h2>إضافة وجبة جديدة</h2>
+            
+            <form id="addMealForm">
+                <div class="form-group">
+                    <label for="mealName">اسم الوجبة:</label>
+                    <input type="text" id="mealName" required placeholder="مثال: برجر فاخر">
+                </div>
+
+                <div class="form-group">
+                    <label for="mealPrice">السعر:</label>
+                    <input type="number" id="mealPrice" required placeholder="مثال: 25" step="0.01" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="mealCategory">الفئة:</label>
+                    <select id="mealCategory" required>
+                        <option value="">اختر فئة</option>
+                        <option value="برجر">برجر</option>
+                        <option value="ساندويتش">ساندويتش</option>
+                        <option value="بيتزا">بيتزا</option>
+                        <option value="أرز">أرز</option>
+                        <option value="مشروبات">مشروبات</option>
+                        <option value="حلويات">حلويات</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-submit">✅ إضافة الوجبة</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
