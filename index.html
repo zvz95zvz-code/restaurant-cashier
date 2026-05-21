@@ -3,85 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كاشير المطعم</title>
+    <title>كاشير المطعم - نظام الطلبات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- رأس التطبيق -->
-        <header class="header">
-            <h1>🍽️ كاشير المطعم</h1>
-            <p>نظام إدارة الطلبات</p>
-        </header>
+    <div class="app-container">
+        <!-- السايد بار (الشريط الجانبي) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>الكاشير</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="switchTab('menu')">
+                    <i class="fas fa-list"></i>
+                    <span>القائمة</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('orders')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>الطلبات</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+        </aside>
 
-        <div class="main-content">
-            <!-- قسم قائمة الوجبات -->
-            <div class="left-section">
-                <h2>قائمة الوجبات</h2>
-                
-                <!-- زر إضافة وجبة جديدة -->
-                <button class="btn btn-add" onclick="openAddModal()">
-                    ➕ إضافة وجبة جديدة
-                </button>
-
-                <!-- قائمة الوجبات -->
-                <div id="menuList" class="menu-list">
-                    <!-- سيتم ملأها ديناميكياً -->
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- شريط البحث والفلترة -->
+            <div class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن وجبة...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterCategory('الكل')">الكل</button>
+                    <button class="filter-btn" onclick="filterCategory('برجر')">برجر</button>
+                    <button class="filter-btn" onclick="filterCategory('ساندويتش')">ساندويتش</button>
+                    <button class="filter-btn" onclick="filterCategory('مشروبات')">مشروبات</button>
                 </div>
             </div>
 
-            <!-- قسم الطلب الحالي -->
-            <div class="right-section">
-                <h2>🛒 الطلب الحالي</h2>
-                
-                <div id="orderItems" class="order-items">
-                    <p class="empty-message">لا توجد طلبات حالياً</p>
-                </div>
+            <!-- تبويبات التطبيق -->
+            <div class="tabs-container">
+                <!-- تبويب القائمة -->
+                <div id="menu-tab" class="tab-content active">
+                    <div class="menu-header">
+                        <h2>قائمة الوجبات</h2>
+                        <button class="btn btn-primary" onclick="openAddModal()">
+                            <i class="fas fa-plus"></i> إضافة وجبة جديدة
+                        </button>
+                    </div>
 
-                <!-- ملخص الطلب -->
-                <div class="order-summary">
-                    <div class="summary-row">
-                        <span>المجموع:</span>
-                        <span id="totalAmount" class="total">0 ريال</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>الضريبة (15%):</span>
-                        <span id="taxAmount" class="tax">0 ريال</span>
-                    </div>
-                    <div class="summary-row total-final">
-                        <span>الإجمالي النهائي:</span>
-                        <span id="finalTotal" class="final">0 ريال</span>
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- سيتم ملأها ديناميكياً -->
                     </div>
                 </div>
 
-                <!-- الأزرار -->
-                <div class="action-buttons">
-                    <button class="btn btn-print" onclick="printOrder()">🖨️ طباعة الطلب</button>
-                    <button class="btn btn-clear" onclick="clearOrder()">🗑️ مسح الطلب</button>
+                <!-- تبويب الطلبات -->
+                <div id="orders-tab" class="tab-content">
+                    <div class="orders-container">
+                        <div class="order-section">
+                            <h2>الطلب الحالي</h2>
+                            <div class="order-list" id="orderList">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>لا توجد طلبات حالياً</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-summary-section">
+                            <div class="order-summary-card">
+                                <div class="summary-item">
+                                    <span class="label">عدد الوجبات:</span>
+                                    <span class="value" id="itemCount">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">المجموع:</span>
+                                    <span class="value" id="subtotalDisplay">0 ريال</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">الضريبة (15%):</span>
+                                    <span class="value" id="taxDisplay">0 ريال</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span class="label">الإجمالي:</span>
+                                    <span class="value" id="totalDisplay">0 ريال</span>
+                                </div>
+
+                                <div class="action-buttons">
+                                    <button class="btn btn-success" onclick="printOrder()">
+                                        <i class="fas fa-print"></i> طباعة
+                                    </button>
+                                    <button class="btn btn-danger" onclick="clearOrder()">
+                                        <i class="fas fa-trash"></i> مسح
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب الإعدادات -->
+                <div id="settings-tab" class="tab-content">
+                    <div class="settings-container">
+                        <h2>الإعدادات</h2>
+                        
+                        <div class="settings-group">
+                            <h3>نسبة الضريبة</h3>
+                            <div class="setting-item">
+                                <label for="taxRate">النسبة المئوية:</label>
+                                <div class="input-group">
+                                    <input type="number" id="taxRate" value="15" min="0" max="100">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>إدارة البيانات</h3>
+                            <button class="btn btn-warning" onclick="exportData()">
+                                <i class="fas fa-download"></i> تصدير البيانات
+                            </button>
+                            <button class="btn btn-danger" onclick="clearAllData()">
+                                <i class="fas fa-times-circle"></i> حذف جميع البيانات
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
-    <!-- نافذة إضافة وج��ة جديدة -->
-    <div id="addModal" class="modal">
+    <!-- نافذة إضافة وجبة جديدة -->
+    <div id="addMealModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeAddModal()">&times;</span>
-            <h2>إضافة وجبة جديدة</h2>
+            <div class="modal-header">
+                <h2>إضافة وجبة جديدة</h2>
+                <button class="modal-close" onclick="closeAddModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
             
-            <form id="addMealForm">
+            <form id="addMealForm" class="modal-form">
                 <div class="form-group">
-                    <label for="mealName">اسم الوجبة:</label>
-                    <input type="text" id="mealName" required placeholder="مثال: برجر فاخر">
+                    <label for="mealName">اسم الوجبة</label>
+                    <input type="text" id="mealName" required placeholder="أدخل اسم الوجبة">
                 </div>
 
                 <div class="form-group">
-                    <label for="mealPrice">السعر:</label>
-                    <input type="number" id="mealPrice" required placeholder="مثال: 25" step="0.01" min="0">
+                    <label for="mealPrice">السعر</label>
+                    <div class="input-with-icon">
+                        <input type="number" id="mealPrice" required placeholder="0" step="0.01" min="0">
+                        <span class="currency">ريال</span>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="mealCategory">الفئة:</label>
+                    <label for="mealCategory">الفئة</label>
                     <select id="mealCategory" required>
                         <option value="">اختر فئة</option>
                         <option value="برجر">برجر</option>
@@ -89,13 +174,35 @@
                         <option value="بيتزا">بيتزا</option>
                         <option value="أرز">أرز</option>
                         <option value="مشروبات">مشروبات</option>
-                        <option value="حلويات">حلويات</option>
+                        <option value="حلويات">حلويا��</option>
                         <option value="أخرى">أخرى</option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-submit">✅ إضافة الوجبة</button>
+                <div class="form-group">
+                    <label for="mealDescription">الوصف (اختياري)</label>
+                    <textarea id="mealDescription" placeholder="أدخل وصف الوجبة..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة الوجبة</button>
+                </div>
             </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>تأكيد الحذف</h2>
+            </div>
+            <p id="confirmMessage">هل أنت متأكد؟</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="confirmAction()">تأكيد</button>
+            </div>
         </div>
     </div>
 
